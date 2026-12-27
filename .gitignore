@@ -10,3 +10,7 @@ __pycache__/
 
 # Generated release archives
 *.zip
+
+# Local camera bench-test screenshots
+tools/captures/
+capture_*.png
