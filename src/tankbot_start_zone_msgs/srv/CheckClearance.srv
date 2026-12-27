@@ -1,0 +1,9 @@
+geometry_msgs/PoseStamped pose
+float64 radius_m
+bool rotate_in_place
+float64 planned_yaw_delta_rad
+---
+bool sufficient_clearance
+bool clearance_known
+float64 min_clearance_m
+string reason

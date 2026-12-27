@@ -1,0 +1,12 @@
+int32 id
+string semantic_role
+geometry_msgs/PoseWithCovariance pose
+float64 position_uncertainty_m
+float64 yaw_uncertainty_rad
+bool orientation_valid
+bool is_target_exit
+uint32 observation_count
+string[] observed_by
+builtin_interfaces/Time first_seen
+builtin_interfaces/Time last_seen
+float64 last_quality

@@ -1,0 +1,57 @@
+# ==============================================================================
+# Team ORION Tankbot — ArUco Marker & Exit Reference Configuration
+# ==============================================================================
+# ASSUMPTIONS & PENDING CONFIRMATIONS:
+# 1. Exact physical marker size, dictionary, and mounting poses are UNCONFIRMED
+#    until judge inspection and physical printing/measurement.
+# 2. Competition rulebook limits: up to 4 markers (if markers-only), mounted <= 0.60 m
+#    height, avoiding obstacle zone, arena walls (except 1 allowed on starting-zone
+#    attached wall), ceiling/floor, and berm construction zone.
+# 3. Markers are NOT assumed to be separated by exact 90-degree intervals.
+# 4. Do NOT infer exact starting-zone boundaries or absolute arena pose from
+#    unregistered local marker observations.
+# ==============================================================================
+/**:
+  ros__parameters:
+    markers:
+      dictionary: "DICT_4X4_50"
+      # Physical side length of the black ArUco square (excluding white border), in meters.
+      # PLACEHOLDER until printed markers are physically measured.
+      default_size_m: 0.20
+      # Optional per-ID physical size overrides (string keys id_<N>).
+      size_overrides_m:
+        id_0: 0.20
+        id_1: 0.20
+        id_2: 0.20
+        id_3: 0.20
+      # Expected competition marker IDs.
+      known_ids: [0, 1, 2, 3]
+      # Unknown IDs (outside known_ids) are flagged and ignored by localization/alignment.
+      filter_unknown_ids: true
+      # Intended exit direction marker ID (East).
+      target_exit_id: 2
+      # Semantic roles (labels only; no geographical North or compass assumptions).
+      roles:
+        id_0: "north_ref"
+        id_1: "west_ref"
+        id_2: "east_exit_ref"
+        id_3: "south_ref"
+      # Search direction hints in ROS REP-103 base_link yaw convention (+1 = CCW/left, -1 = CW/right).
+      # Rear camera observations invert these signs automatically.
+      # Set to 0 if marker arrangement does not provide directional ordering.
+      hint_front_turn_sign:
+        id_0: -1
+        id_1: 1
+        id_2: 0
+        id_3: 1
+      # Exit geometry confirmation flag.
+      # Keep false until the relationship between target marker ID 2 and the actual
+      # starting-zone exit pose is physically surveyed and confirmed.
+      exit_offset_confirmed: false
+      # Offset from target marker pose to intended exit waypoint in marker frame [x, y, yaw_rad].
+      exit_offset_in_marker_frame: [0.0, 0.0, 0.0]
+      # Absolute arena map registration flag.
+      # Keep false unless surveyed arena coordinates for markers are supplied and approved.
+      arena_reference_confirmed: false
+      max_mounting_height_m: 0.60
+      allow_non_orthogonal_spacing: true

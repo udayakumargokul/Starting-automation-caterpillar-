@@ -1,0 +1,18 @@
+uint8 STATUS_UNAVAILABLE=0
+uint8 STATUS_MARKER_IDENTIFIED=1
+uint8 STATUS_RELATIVE_LOCALIZED=2
+uint8 STATUS_VISUALLY_ALIGNED=3
+uint8 STATUS_VERIFIED_EXIT_POSE=4
+
+std_msgs/Header header
+uint8 status
+bool available
+bool direction_valid
+bool position_valid
+bool is_absolute_arena_pose
+int32 target_marker_id
+float64 bearing_rad
+float64 angular_uncertainty_rad
+float64 position_uncertainty_m
+geometry_msgs/PoseWithCovarianceStamped exit_pose
+string reason

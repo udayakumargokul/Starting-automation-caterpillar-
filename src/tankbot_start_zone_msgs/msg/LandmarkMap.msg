@@ -1,0 +1,8 @@
+std_msgs/Header header
+string reference_frame
+bool is_absolute_arena_frame
+bool odom_integrated
+bool transforms_confirmed
+bool transforms_available
+string diagnostic_note
+LandmarkEstimate[] landmarks

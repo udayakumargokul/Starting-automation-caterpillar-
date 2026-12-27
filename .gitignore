@@ -1,0 +1,12 @@
+# ROS 2 colcon workspace build artifacts
+build/
+install/
+log/
+
+# Python / pytest caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated release archives
+*.zip

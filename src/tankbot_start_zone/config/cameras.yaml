@@ -1,0 +1,85 @@
+# ==============================================================================
+# Team ORION Tankbot — Dual-Camera & IMU Configuration
+# ==============================================================================
+# ASSUMPTIONS & PENDING CONFIRMATIONS:
+# 1. Exact camera models, USB/CSI topic names, intrinsic calibration, and physical
+#    mounting transformations (base_link -> camera_*_link) are UNCONFIRMED.
+# 2. Mounting xyz/rpy values below are nominal placeholders based on robot length
+#    (1.05 m) and width (0.80 m) ONLY. Leave extrinsics_confirmed=false until
+#    measured on the assembled chassis.
+# 3. BNO055 IMU MUST disable or subtract magnetometer/compass data per
+#    competition rules (no compass/GPS allowed).
+# ==============================================================================
+/**:
+  ros__parameters:
+    base_frame: "base_link"
+    cameras:
+      front:
+        enabled: true
+        name: "front"
+        image_topic: "/camera/front/image_raw"
+        camera_info_topic: "/camera/front/camera_info"
+        detections_topic: "/aruco/front"
+        detections_2d_topic: "/aruco/front/detections"
+        annotated_topic: "/aruco/front/image_annotated"
+        link_frame: "camera_front_link"
+        optical_frame: "camera_front_optical_frame"
+        # Set true once intrinsic calibration YAML or verified CameraInfo is confirmed.
+        calibration_confirmed: false
+        # Live sensor_msgs/CameraInfo with valid non-zero K overrides fallback intrinsics.
+        allow_camera_info_override: true
+        # Optional 9-element row-major K [fx, 0, cx, 0, fy, cy, 0, 0, 1] when CameraInfo unavailable.
+        # [0.0] sentinel indicates unset/missing fallback intrinsics.
+        fallback_camera_matrix: [0.0]
+        fallback_distortion_coeffs: [0.0]
+        fallback_image_width: 640
+        fallback_image_height: 480
+        # Mounting transform base_link -> camera_front_link (UNCONFIRMED PLACEHOLDER).
+        extrinsics_confirmed: false
+        allow_unconfirmed_extrinsics: false
+        use_tf: true
+        publish_static_tf: false
+        mount_xyz_m: [0.525, 0.0, 0.25]
+        mount_rpy_deg: [0.0, 0.0, 0.0]
+        max_image_age_s: 0.50
+        publish_annotated: true
+        # "best_effort" matches both RELIABLE and BEST_EFFORT camera drivers; set "reliable" for high-bandwidth lossless links.
+        qos_reliability: "best_effort"
+
+      rear:
+        enabled: true
+        name: "rear"
+        image_topic: "/camera/rear/image_raw"
+        camera_info_topic: "/camera/rear/camera_info"
+        detections_topic: "/aruco/rear"
+        detections_2d_topic: "/aruco/rear/detections"
+        annotated_topic: "/aruco/rear/image_annotated"
+        link_frame: "camera_rear_link"
+        optical_frame: "camera_rear_optical_frame"
+        calibration_confirmed: false
+        allow_camera_info_override: true
+        fallback_camera_matrix: [0.0]
+        fallback_distortion_coeffs: [0.0]
+        fallback_image_width: 640
+        fallback_image_height: 480
+        # Mounting transform base_link -> camera_rear_link (UNCONFIRMED PLACEHOLDER).
+        extrinsics_confirmed: false
+        allow_unconfirmed_extrinsics: false
+        use_tf: true
+        publish_static_tf: false
+        mount_xyz_m: [-0.525, 0.0, 0.25]
+        mount_rpy_deg: [0.0, 0.0, 180.0]
+        max_image_age_s: 0.50
+        publish_annotated: true
+        # "best_effort" matches both RELIABLE and BEST_EFFORT camera drivers; set "reliable" for high-bandwidth lossless links.
+        qos_reliability: "best_effort"
+
+    imu:
+      topic: "/imu/data"
+      frame_id: "imu_link"
+      extrinsics_confirmed: false
+      mount_xyz_m: [0.0, 0.0, 0.15]
+      mount_rpy_deg: [0.0, 0.0, 0.0]
+      # Competition safety: BNO055 magnetometer/compass MUST NOT be used.
+      ignore_magnetometer: true
+      max_age_s: 0.50

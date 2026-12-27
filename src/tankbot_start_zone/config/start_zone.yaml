@@ -1,0 +1,141 @@
+# ==============================================================================
+# Team ORION Tankbot — Starting-Zone Autonomy & Integration Configuration
+# ==============================================================================
+# SAFETY DEFAULT:
+#   dry_run: true
+#   allow_autonomous_motion: false
+# Hardware motion remains DISABLED until localization, clearance checking,
+# exclusive command arbitration, and E-stop integration are verified.
+# Visual alignment gains and tolerances are unvalidated initial placeholders
+# pending on-vehicle calibration on the physical sand arena.
+# ==============================================================================
+/**:
+  ros__parameters:
+    # Execution & safety policy
+    dry_run: true
+    allow_autonomous_motion: false
+    require_confirmed_calibration: true
+    require_confirmed_extrinsics: true
+    require_3d_localization_for_handover: true
+    require_visual_alignment: true
+    require_odom_for_motion: true
+    require_clearance_for_motion: true
+    require_navigation_for_handover: true
+    # Set true ONLY when teammate planner explicitly supports local bearing/alignment
+    # reference without a verified metric exit pose.
+    planner_supports_local_reference: false
+    # "on_plan_accepted" transfers control once planner accepts start-zone exit plan;
+    # "after_exit_motion" monitors execution until exit waypoint completes.
+    handover_mode: "on_plan_accepted"
+    stop_before_handover: true
+
+    # Physical robot dimensions (confirmed chassis specs; pitch diameter pending)
+    robot:
+      length_m: 1.05
+      width_m: 0.80
+      track_separation_m: 0.655
+      track_contact_length_m: 0.50
+      sprocket_nominal_diameter_m: 0.08
+      encoder_counts_per_geared_rev: 35380
+      # Extra margin around circumscribed turning radius (sqrt(0.525^2 + 0.40^2) = 0.660 m).
+      safety_clearance_margin_m: 0.10
+
+    # Configurable ROS 2 topics, services, and actions
+    topics:
+      odom: "/odom"
+      imu: "/imu/data"
+      landmark_map: "/landmark_map"
+      landmark_markers: "/landmark_map/markers"
+      status: "/start_zone/status"
+      ready: "/start_zone/ready"
+      exit_reference: "/start_zone/exit_reference"
+      goal_pose: "/start_zone/goal_pose"
+      diagnostics: "/diagnostics"
+      cmd_vel_out: "/cmd_vel_start_zone"
+      estop: "/safety/estop"
+      control_owner: "/control/owner"
+      local_costmap: "/local_costmap/costmap"
+      clearance_status: "/navigation/clearance_status"
+
+    services:
+      check_clearance: "/navigation/check_clearance"
+      request_ownership: "/control/request_ownership"
+      handover: "/navigation/handover"
+
+    actions:
+      navigate_to_pose: "/navigate_to_pose"
+
+    # ArUco detector parameters
+    detector:
+      min_marker_perimeter_px: 48.0
+      min_marker_area_px2: 144.0
+      max_reprojection_error_px: 4.5
+      max_viewing_angle_deg: 75.0
+      min_range_m: 0.15
+      max_range_m: 12.0
+      corner_refinement: "CORNER_REFINE_SUBPIX"
+
+    # Relative landmark mapper parameters
+    mapper:
+      local_frame_id: "start_zone_local"
+      base_frame_id: "base_link"
+      odom_frame_id: "odom"
+      publish_rate_hz: 10.0
+      max_observation_age_s: 0.60
+      max_odom_age_s: 0.50
+      max_imu_age_s: 0.50
+      tf_lookup_timeout_s: 0.05
+      base_position_noise_m: 0.03
+      range_noise_factor: 0.04
+      max_innovation_m: 0.90
+      min_quality_for_map: 0.20
+      landmark_stale_s: 30.0
+      allow_unintegrated_snapshot: false
+
+    # Visual alignment controller parameters (UNVALIDATED PLACEHOLDERS)
+    alignment:
+      center_tolerance_px: 12.0
+      angular_tolerance_rad: 0.04
+      require_calibrated_center: true
+      kp_angular: 0.65
+      max_angular_speed_rps: 0.35
+      min_angular_speed_rps: 0.04
+      search_angular_speed_rps: 0.28
+      stability_duration_s: 0.60
+      stop_linear_vel_mps: 0.03
+      stop_angular_vel_rps: 0.05
+      require_odom_stop_verification: true
+      max_sweep_rad: 6.2831853
+      alignment_timeout_s: 20.0
+      target_loss_grace_s: 0.40
+
+    # Blind-spot recovery parameters
+    recovery:
+      max_attempts: 2
+      yaw_step_rad: 0.5235988
+      max_total_rotation_rad: 1.5707963
+      angular_speed_rps: 0.25
+      timeout_s: 15.0
+      require_pose_for_recovery: true
+      clearance_freshness_s: 1.0
+      costmap_occupied_threshold: 50
+
+    # Exit-reference verification parameters
+    exit_reference:
+      max_position_uncertainty_m: 0.35
+      max_angular_uncertainty_rad: 0.15
+      default_exit_standoff_m: 0.80
+
+    # Finite-state machine orchestration parameters
+    fsm:
+      control_rate_hz: 10.0
+      auto_start: true
+      init_timeout_s: 5.0
+      observe_timeout_s: 3.0
+      localize_timeout_s: 3.0
+      plan_timeout_s: 5.0
+      execute_timeout_s: 30.0
+      detection_freshness_s: 0.75
+      odom_freshness_s: 0.50
+      nav_freshness_s: 2.0
+      owner_name: "tankbot_start_zone"

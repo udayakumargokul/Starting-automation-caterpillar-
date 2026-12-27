@@ -1,0 +1,14 @@
+int32 id
+string semantic_role
+bool is_known_id
+geometry_msgs/Point[4] corners_px
+geometry_msgs/Point centroid_px
+float64 marker_area_px2
+float64 quality
+bool pose_valid
+geometry_msgs/PoseWithCovariance pose
+float64 reprojection_error_px
+float64 distance_m
+float64 viewing_angle_rad
+string source_camera
+builtin_interfaces/Time stamp
